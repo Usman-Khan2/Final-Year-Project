@@ -65,7 +65,10 @@ export class AuthController {
   private cookieOptions() {
     return {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure:
+        process.env.SESSION_COOKIE_SECURE === 'true' ||
+        (process.env.SESSION_COOKIE_SECURE !== 'false' &&
+          process.env.NODE_ENV === 'production'),
       sameSite: 'lax' as const,
       path: '/api/v1',
     };

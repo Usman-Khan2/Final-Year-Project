@@ -7,22 +7,26 @@ Homezy is the UMT final-year project for rental and hostel discovery, rent recor
 - `frontend`: React, TypeScript, Vite, HeroUI v3, and Tailwind CSS v4.
 - `backend`: NestJS REST API with Prisma and PostgreSQL.
 - `backend/prisma/schema.prisma`: normalized relational model for accounts and the planned product domains.
-- `docker-compose.yml`: PostgreSQL development service. Compose is configured; Docker Desktop currently cannot start its engine because this Windows account lacks the elevation needed to install/update WSL.
+- `docker-compose.yml`: PostgreSQL, migration, NestJS API, and Nginx-served frontend services.
 - `docs/figma/sprint-1-document-prototypes`: prototype images extracted from the FYP documentation.
 - `docs/sprint-1-plan.md`: Sprint 1 backlog and delivery plan.
 - `AGENTS.md` and `DESIGN.md`: project implementation and design rules.
 
-## Local development
+## Run with Docker
 
-Install Node.js and configure Docker Desktop with a working WSL 2 or Hyper-V backend. This computer currently has an outdated inbox WSL build and no WSL distribution; Docker Desktop cannot start until WSL is installed or updated with administrator privileges. Copy `.env.example` to `.env`, then set `POSTGRES_PASSWORD`. Copy `backend/.env.example` to `backend/.env` and set the same password in `DATABASE_URL`. Keep both `.env` files local; they are ignored by Git.
-
-Start PostgreSQL from the repository root:
+Install Docker Desktop and start its Linux or Hyper-V engine. Copy `.env.example` to `.env` and set a strong local `POSTGRES_PASSWORD`. Keep `.env` local; it is ignored by Git. Start the complete stack from the repository root:
 
 ```powershell
-docker compose up -d --wait
+docker compose up --build -d --wait
 ```
 
-In one terminal:
+Open the application at `http://localhost:8080`. The frontend routes `/api` requests to the API container. PostgreSQL is available on `localhost:5432` for local database tools, and its named volume persists across container restarts. The migration service applies Prisma migrations before the API starts.
+
+Stop the stack with `docker compose down`. The named database volume remains intact. Use `docker compose down -v` only when you intend to delete all local database data.
+
+## Run apps directly for development
+
+Copy `backend/.env.example` to `backend/.env` and set its `DATABASE_URL` password to match the root `.env`. Start PostgreSQL with `docker compose up -d postgres`, then in one terminal:
 
 ```powershell
 cd backend
@@ -31,7 +35,7 @@ npm run db:deploy
 npm run start:dev
 ```
 
-In a second terminal:
+In a second terminal, start the Vite frontend:
 
 ```powershell
 cd frontend
@@ -39,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Vite proxies `/api` requests to `http://localhost:3000`. PostgreSQL migrations are prepared in `backend/prisma/migrations`; the Compose database must be healthy before applying them or starting the API. Stop the database with `docker compose down`; the named volume keeps development data. The application creates role and permission lookup rows at API startup. Public signup cannot assign the administrator role.
+Vite proxies `/api` requests to `http://localhost:3000`. The application creates role and permission lookup rows at API startup. Public signup cannot assign the administrator role.
 
 ## Current application workflows
 
