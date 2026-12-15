@@ -7,6 +7,6 @@ import { SessionGuard } from './session.guard.js';
 @Module({
   controllers: [AuthController],
   providers: [AuthService, SessionGuard, PermissionsGuard],
-  exports: [SessionGuard, PermissionsGuard],
+  exports: [AuthService, SessionGuard, PermissionsGuard],
 })
 export class AuthModule {}

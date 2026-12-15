@@ -625,22 +625,6 @@ ALTER TABLE "content_reports" ADD CONSTRAINT "content_reports_contractor_id_fkey
 
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-ALTER TABLE "locations" ADD CONSTRAINT "locations_coordinates_range_check" CHECK (("latitude" IS NULL OR "latitude" BETWEEN -90 AND 90) AND ("longitude" IS NULL OR "longitude" BETWEEN -180 AND 180));
-ALTER TABLE "property_listings" ADD CONSTRAINT "property_listings_rent_nonnegative_check" CHECK ("monthly_rent" >= 0);
-ALTER TABLE "property_listings" ADD CONSTRAINT "property_listings_counts_nonnegative_check" CHECK (("bedrooms" IS NULL OR "bedrooms" >= 0) AND ("bathrooms" IS NULL OR "bathrooms" >= 0) AND ("area_square_feet" IS NULL OR "area_square_feet" >= 0));
-ALTER TABLE "hostel_rooms" ADD CONSTRAINT "hostel_rooms_capacity_positive_check" CHECK ("capacity" > 0 AND "monthly_price" >= 0);
-ALTER TABLE "rental_agreements" ADD CONSTRAINT "rental_agreements_target_check" CHECK (("property_listing_id" IS NOT NULL AND "bed_id" IS NULL) OR ("property_listing_id" IS NULL AND "bed_id" IS NOT NULL));
-ALTER TABLE "rental_agreements" ADD CONSTRAINT "rental_agreements_values_check" CHECK ("monthly_rent" >= 0 AND "deposit_amount" >= 0 AND "rent_due_day" BETWEEN 1 AND 31 AND ("end_date" IS NULL OR "end_date" >= "start_date"));
-ALTER TABLE "rent_charges" ADD CONSTRAINT "rent_charges_amount_period_check" CHECK ("amount_due" >= 0 AND "period_end" >= "period_start");
-ALTER TABLE "rent_payments" ADD CONSTRAINT "rent_payments_positive_amount_check" CHECK ("amount" > 0);
-ALTER TABLE "contractor_profiles" ADD CONSTRAINT "contractor_profiles_years_active_check" CHECK ("years_active" IS NULL OR "years_active" >= 0);
-ALTER TABLE "contractor_services" ADD CONSTRAINT "contractor_services_price_nonnegative_check" CHECK ("minimum_price" IS NULL OR "minimum_price" >= 0);
-ALTER TABLE "construction_projects" ADD CONSTRAINT "construction_projects_budget_nonnegative_check" CHECK ("budget" IS NULL OR "budget" >= 0);
-ALTER TABLE "project_expenses" ADD CONSTRAINT "project_expenses_amount_nonnegative_check" CHECK ("amount" >= 0);
-ALTER TABLE "reviews" ADD CONSTRAINT "reviews_target_check" CHECK (("property_listing_id" IS NOT NULL AND "contractor_id" IS NULL) OR ("property_listing_id" IS NULL AND "contractor_id" IS NOT NULL));
-ALTER TABLE "reviews" ADD CONSTRAINT "reviews_rating_range_check" CHECK ("rating" BETWEEN 1 AND 5);
-ALTER TABLE "content_reports" ADD CONSTRAINT "content_reports_target_check" CHECK (("property_listing_id" IS NOT NULL AND "contractor_id" IS NULL) OR ("property_listing_id" IS NULL AND "contractor_id" IS NOT NULL));
-ALTER TABLE "enquiries" ADD CONSTRAINT "enquiries_single_target_check" CHECK (num_nonnulls("property_listing_id", "hostel_id", "contractor_id") = 1);
 
 ALTER TABLE "locations" ADD CONSTRAINT "locations_coordinates_range_check" CHECK (("latitude" IS NULL OR "latitude" BETWEEN -90 AND 90) AND ("longitude" IS NULL OR "longitude" BETWEEN -180 AND 180));
 ALTER TABLE "property_listings" ADD CONSTRAINT "property_listings_rent_nonnegative_check" CHECK ("monthly_rent" >= 0);
